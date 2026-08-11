@@ -218,7 +218,7 @@ function App() {
           <span className="eyebrow">Load Forecast Control Room</span>
           <h1>Deploy the frontend as a static site and point it at your Render API.</h1>
           <p>
-            This dashboard reads its backend URL from <span>VITE_API_BASE</span>, loads the
+            This dashboard reads its backend URL from <span>VITE_API_URL</span>, loads the
             example PJM CSV when needed, and renders the current load, forecast, metrics, and
             feature importance in one pass.
           </p>
@@ -410,7 +410,7 @@ function App() {
         </div>
         <ul>
           <li>Build this app as a static site with Vite and publish the <code>dist</code> folder.</li>
-          <li>Set <code>VITE_API_BASE</code> to the Flask service URL in Render.</li>
+          <li>Set <code>VITE_API_URL</code> to the Flask service URL in Render.</li>
           <li>Use the sample CSV button to seed the backend if no dataset is loaded yet.</li>
         </ul>
       </section>
