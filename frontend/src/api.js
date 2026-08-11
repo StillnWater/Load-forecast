@@ -1,4 +1,4 @@
-const rawApiBase = import.meta.env.VITE_API_BASE?.trim() ?? "";
+const rawApiBase = import.meta.env.VITE_API_BASE?.trim() ?? "https://load-forecast-app-5mad.onrender.com";
 
 export const API_BASE = rawApiBase.replace(/\/+$/, "");
 
