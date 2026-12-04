@@ -41,6 +41,7 @@ Endpoints:
 | `GET /api/history?hours=168` | recent actual load |
 | `GET /api/forecast?horizon=24` | recursive forecast beyond the last known hour |
 | `GET /api/metrics` | MAE / RMSE / MAPE on the held-out test set |
+| `GET /api/metrics/breakdown?by=hour` | Held-out MAE / RMSE / MAPE by hour (also supports `by=weekday`) |
 | `GET /api/feature-importance` | RandomForest feature importances |
 
 To point the app at a different PJM file from the Kaggle archive (e.g.
