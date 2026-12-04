@@ -2,7 +2,10 @@ import unittest
 
 import pandas as pd
 
-from backend.diagnostics import grouped_forecast_metrics
+try:
+    from backend.diagnostics import grouped_forecast_metrics
+except ModuleNotFoundError:
+    from diagnostics import grouped_forecast_metrics
 
 
 class GroupedForecastMetricsTests(unittest.TestCase):
