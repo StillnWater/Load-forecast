@@ -6,6 +6,7 @@ import pandas as pd
 from dotenv import load_dotenv
 
 import model_pipeline as mp
+from diagnostics import grouped_forecast_metrics
 
 load_dotenv()
 
@@ -131,6 +132,25 @@ def metrics():
         return _dataset_not_ready_response()
 
     return jsonify(METRICS)
+
+
+@app.route("/api/metrics/breakdown")
+def metric_breakdown():
+    """Return held-out MAE, RMSE, and MAPE grouped by hour or weekday."""
+    if DF_FEATURED is None or MODEL is None:
+        return _dataset_not_ready_response()
+
+    group_by = request.args.get("by", "hour").strip().lower()
+    if group_by not in {"hour", "weekday"}:
+        return jsonify({"error": "The 'by' parameter must be 'hour' or 'weekday'."}), 400
+
+    _, test = mp.time_based_split(DF_FEATURED)
+    predictions = MODEL.predict(test[mp.FEATURE_COLUMNS])
+    try:
+        result = grouped_forecast_metrics(test["load"], predictions, group_by)
+    except ValueError as exc:
+        return jsonify({"error": str(exc)}), 400
+    return jsonify(result)
 
 
 @app.route("/api/feature-importance")
